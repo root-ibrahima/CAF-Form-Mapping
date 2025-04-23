@@ -1,0 +1,138 @@
+
+{
+    "commun": [
+      {
+        "key": "codePostal",
+        "label": "Code postal du logement concerné",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "typeLogement": [
+      "appartementMaison",
+      "crous",
+      "foyer",
+      "chambre",
+      "residenceSociale",
+      "maisonRetraite"
+    ],
+    "flow": {
+      "appartementMaison": {
+        "statut": [
+          "location",
+          "colocation"
+        ],
+        "sousFlow": {
+          "location": {
+            "meuble": [
+              true,
+              false
+            ],
+            "fields": {
+              "true": [
+                {
+                  "key": "montantLoyerCc",
+                  "label": "Montant mensuel de votre loyer (charges comprises)",
+                  "type": "number",
+                  "required": true
+                }
+              ],
+              "false": [
+                {
+                  "key": "montantPartLoyerHc",
+                  "label": "Part de votre loyer mensuel (hors charges)",
+                  "type": "number",
+                  "required": true
+                }
+              ]
+            }
+          },
+          "colocation": {
+            "fields": [
+              {
+                "key": "partLoyerCc",
+                "label": "Part de votre loyer mensuel (charges comprises)",
+                "type": "number",
+                "required": true
+              }
+            ]
+          }
+        }
+      },
+      "crous": {
+        "sousType": [
+          "chambre",
+          "chambreRehab",
+          "studio"
+        ],
+        "fields": [
+          {
+            "key": "montantLoyerCc",
+            "label": "Montant mensuel de votre loyer",
+            "type": "number",
+            "required": true
+          }
+        ]
+      },
+      "foyer": {
+        "fields": [
+          {
+            "key": "montantRedevance",
+            "label": "Montant mensuel de votre redevance",
+            "type": "number",
+            "required": true
+          }
+        ]
+      },
+      "chambre": {
+        "meuble": [
+          true,
+          false
+        ],
+        "fields": {
+          "true": [
+            {
+              "key": "partLoyerCc",
+              "label": "Part de votre loyer mensuel (charges comprises)",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "false": [
+            {
+              "key": "partLoyerHc",
+              "label": "Part de votre loyer mensuel (hors charges)",
+              "type": "number",
+              "required": true
+            }
+          ]
+        }
+      },
+      "residenceSociale": {
+        "fields": [
+          {
+            "key": "montantRedevance",
+            "label": "Montant mensuel de votre redevance",
+            "type": "number",
+            "required": true
+          }
+        ]
+      },
+      "maisonRetraite": {
+        "conventionne": [
+          true,
+          false,
+          "unknown"
+        ],
+        "fields": [
+          {
+            "key": "montantRedevance",
+            "label": "Montant mensuel de votre redevance",
+            "type": "number",
+            "required": true
+          }
+        ]
+      }
+    }
+  }
+  

@@ -1,0 +1,11 @@
+Phase | Tâche | Responsable | Statut
+1 | Extraction automatique– Rédiger extractLogementMapping.js– Générer JSON | Dev Backend | ✔️ Fait
+2 | Modèle & JSON– Créer logementMapping.json– Exporter dans logementMapping.js | Dev Backend | ✔️ Fait
+3 | Validation back-end– Définir schémas Joi dans logementValidation.js | Dev Backend | ✔️ Fait
+4 | API & contrôleur– Écrire logementController.js– Définir routes Express | Dev Backend | ✔️ Fait
+5 | Front-end service– Créer logementService.js– Tester appels API | Dev Frontend | ✔️ Fait
+6 | Composant React– Développer FormulaireLogement.jsx dynamique | Dev Frontend | ✔️ Fait
+7 | Tests unitaires– Backend (Jest/Mocha)– Front-end (React Testing Library) | QA / Dev Frontend & Backend | 🔲 À faire
+8 | Documentation– Compléter README.md– Exemples d’usage | Tech Writer / Dev Lead | 🔲 À faire
+9 | CI/CD– Intégrer extraction mapping dans pipeline– Déploiement automatisé | DevOps | 🔲 À faire
+10 | Surveillance & maintenance– Mettre en place alertes si extraction ou mapping échoue | SRE / DevOps | 🔲 À faire
