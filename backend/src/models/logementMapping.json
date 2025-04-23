@@ -17,48 +17,56 @@
       "maisonRetraite"
     ],
     "flow": {
-      "appartementMaison": {
-        "statut": [
-          "location",
-          "colocation"
-        ],
-        "sousFlow": {
-          "location": {
-            "meuble": [
-              true,
-              false
+    "appartementMaison": {
+      "statut": [
+        "location",
+        "colocation"
+      ],
+      "sousFlow": {
+        "location": {
+          "meuble": [ true, false ],
+          "fields": {
+            "true": [
+              {
+                "key": "montantLoyerCc",
+                "label": "Montant mensuel de votre loyer (charges comprises)",
+                "type": "number",
+                "required": true
+              }
             ],
-            "fields": {
-              "true": [
-                {
-                  "key": "montantLoyerCc",
-                  "label": "Montant mensuel de votre loyer (charges comprises)",
-                  "type": "number",
-                  "required": true
-                }
-              ],
-              "false": [
-                {
-                  "key": "montantPartLoyerHc",
-                  "label": "Part de votre loyer mensuel (hors charges)",
-                  "type": "number",
-                  "required": true
-                }
-              ]
-            }
-          },
-          "colocation": {
-            "fields": [
+            "false": [
+              {
+                "key": "montantPartLoyerHc",
+                "label": "Part de votre loyer mensuel (hors charges)",
+                "type": "number",
+                "required": true
+              }
+            ]
+          }
+        },
+        "colocation": {
+          "meuble": [ true, false ],
+          "fields": {
+            "true": [
               {
                 "key": "partLoyerCc",
                 "label": "Part de votre loyer mensuel (charges comprises)",
                 "type": "number",
                 "required": true
               }
+            ],
+            "false": [
+              {
+                "key": "partLoyerHc",
+                "label": "Part de votre loyer mensuel (hors charges)",
+                "type": "number",
+                "required": true
+              }
             ]
           }
         }
-      },
+      }
+    },
       "crous": {
         "sousType": [
           "chambre",
