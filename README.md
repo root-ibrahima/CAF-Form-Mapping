@@ -18,21 +18,27 @@ npm install
 npm run start:dev
 ```
 
-## Frontend
+### Tests Backend
 
-- Construit avec des technologies web modernes
-- Fournit une interface utilisateur pour le mappage des formulaires
-- Se connecte à l'API backend pour le traitement des données
+```bash
+cd backend
+npm run test
+npm run test:cov     # Pour les tests avec couverture
+npm run test:e2e     # Pour les tests end-to-end
+```
 
 ## Intégration
 
 Le frontend communique avec le backend via des appels API RESTful. Consultez la documentation API pour les points d'accès disponibles.
 
-## Développement
-
-- Le frontend et le backend peuvent être développés indépendamment
-- Assurez-vous de maintenir la compatibilité API entre les deux composants
-
 ## Déploiement
 
-Instructions pour déployer les composants frontend et backend dans des environnements de production.
+Instructions pour déployer le backend dans un environnement de production.
+
+### Build et déploiement
+
+```bash
+# Backend
+cd backend
+npm run build
+npm run start:prod

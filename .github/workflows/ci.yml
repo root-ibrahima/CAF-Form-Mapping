@@ -1,0 +1,78 @@
+name: CI/CD CAF-Form-Mapping
+
+on:
+  push:
+    branches: [ main, master, dev ]
+  pull_request:
+    branches: [ main, master, dev ]
+
+jobs:
+  backend-tests:
+    name: Tests backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    strategy:
+      matrix:
+        node-version: [16.x, 18.x]
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: './backend/package.json'
+      
+      - name: Installation des dépendances
+        run: npm ci
+      
+      - name: Vérification du format du code
+        run: npm run lint --if-present
+      
+      - name: Exécution des tests
+        run: npm test
+      
+      - name: Génération du rapport de couverture
+        run: npm run test:coverage
+      
+      - name: Upload du rapport de couverture
+        uses: actions/upload-artifact@v3
+        with:
+          name: backend-coverage
+          path: backend/coverage
+          retention-days: 7
+
+  frontend-tests:
+    name: Tests frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    strategy:
+      matrix:
+        node-version: [16.x, 18.x]
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: './frontend/package.json'
+      
+      - name: Installation des dépendances
+        run: npm ci
+      
+      - name: Vérification du format du code
+        run: npm run lint --if-present
+      
+      - name: Exécution des tests frontend
+        run: npm test --if-present
