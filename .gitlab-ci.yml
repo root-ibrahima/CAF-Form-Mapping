@@ -1,4 +1,4 @@
-image: registry.gitlab.com/ohlone1/activinno1/caf-form-mapping/backend-ci:latest
+image: registry.gitlab.com/ohlone1/autocomplete/caf-form-mapping-v1/backend-ci:latest
 
 stages:
   - lint
@@ -7,12 +7,14 @@ stages:
 lint_backend:
   stage: lint
   script:
+    - cd backend
     - npm run lint || true
   allow_failure: true
 
 unit_tests:
   stage: test
   script:
+    - cd backend
     - npm test
   artifacts:
     paths:

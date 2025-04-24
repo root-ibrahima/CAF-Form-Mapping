@@ -1,21 +1,22 @@
-# Stage 1: Build (npm install with caching)
-FROM node:18 AS deps
+# Étape 1 — Installer les deps (avec jest)
+FROM node:18-alpine AS deps
 
 WORKDIR /app
+ENV NODE_ENV=development
+
 COPY backend/package*.json ./backend/
+RUN cd backend && npm ci
+
+# Étape finale — Image CI pour GitLab
+FROM node:18-alpine
+
 WORKDIR /app/backend
-RUN npm ci --prefer-offline --no-audit --progress=false
 
-# Stage 2: Test Runner (l'image utilisée par GitLab CI)
-FROM node:18-slim
-
-WORKDIR /app/backend
-
-# Copie seulement les deps installées
+# Copie les deps installées
 COPY --from=deps /app/backend/node_modules ./node_modules
 
-# Copie le reste du code (léger, pas le cache npm)
+# Copie le reste du code
 COPY backend .
 
-# Par défaut, npm test (CI usage)
+# Pour test local (optionnel)
 CMD ["npm", "test"]
