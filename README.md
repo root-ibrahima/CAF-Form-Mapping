@@ -2,15 +2,24 @@
 
 ## Aperçu
 
-Ce projet fournit une application pour le mappage des formulaires CAF, avec une architecture backend et frontend.
+Ce projet fournit une application pour le mappage des formulaires CAF, avec une architecture backend.
+
+## Structure du Projet
+
+- `backend/` - API et logique métier (Node.js)
+- `docs/` - Documentation du projet
+
+## Prérequis
+
+- Node.js (v14+)
+- npm ou yarn
 
 ## Backend
 
 - Gère le traitement et la persistance des données
-- Fournit des points d'API pour le frontend
 - Gère la logique de mappage des formulaires
 
-### Installation Back
+### Installation Backend
 
 ```bash
 cd backend
@@ -26,10 +35,6 @@ npm run test
 npm run test:cov     # Pour les tests avec couverture
 npm run test:e2e     # Pour les tests end-to-end
 ```
-
-## Intégration
-
-Le frontend communique avec le backend via des appels API RESTful. Consultez la documentation API pour les points d'accès disponibles.
 
 ## Déploiement
 
