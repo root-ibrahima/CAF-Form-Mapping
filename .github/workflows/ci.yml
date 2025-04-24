@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend-tests:
-    name: Workflow backend
+    name: Tests backend
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,11 +30,8 @@ jobs:
       - name: Lint du code
         run: npm run lint --if-present
 
-      - name: Exécution des tests
+      - name: Exécution des tests (avec couverture)
         run: npm test
-
-      - name: Génération de la couverture
-        run: npm run test:coverage
 
       - name: Upload du rapport de couverture
         uses: actions/upload-artifact@v4
