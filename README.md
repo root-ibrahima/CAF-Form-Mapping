@@ -9,6 +9,10 @@ Ce projet fournit une application pour le mappage des formulaires CAF, avec une 
 - `backend/` - API et logique métier (Node.js)
 - `docs/` - Documentation du projet
 
+## Documentation
+
+- [Mappage Logement (PDF)](backend/src/models/logement_mapping.pdf) - Documentation du mappage des formulaires de logement
+
 ## Prérequis
 
 - Node.js (v14+)
@@ -24,7 +28,7 @@ Ce projet fournit une application pour le mappage des formulaires CAF, avec une 
 ```bash
 cd backend
 npm install
-npm run start:dev
+npm run start
 ```
 
 ### Tests Backend
@@ -47,3 +51,4 @@ Instructions pour déployer le backend dans un environnement de production.
 cd backend
 npm run build
 npm run start:prod
+```
