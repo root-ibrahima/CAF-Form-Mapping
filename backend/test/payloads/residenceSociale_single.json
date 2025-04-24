@@ -1,0 +1,17 @@
+{
+    "codePostal": "67000",
+    "type": "residenceSociale",
+    "montantRedevance": 280,
+    "situationFamiliale": "seul",
+    "resourcesNettes": ["salaires"],
+    "nombreEnfants": 0,
+    "enfantFlow": {
+      "ageMoins21": [false],
+      "sousFlow": {
+        "false": {
+          "statut": ["autre"]
+        }
+      }
+    }
+  }
+  

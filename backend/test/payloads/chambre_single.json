@@ -1,0 +1,18 @@
+{
+    "codePostal": "44000",
+    "type": "chambre",
+    "meuble": true,
+    "partLoyerCc": 250,
+    "situationFamiliale": "seul",
+    "resourcesNettes": ["aucunRevenu"],
+    "nombreEnfants": 0,
+    "enfantFlow": {
+      "ageMoins21": [false],
+      "sousFlow": {
+        "false": {
+          "statut": ["autre"]
+        }
+      }
+    }
+  }
+  

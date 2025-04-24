@@ -1,0 +1,18 @@
+{
+    "codePostal": "06000",
+    "type": "maisonRetraite",
+    "conventionne": true,
+    "montantRedevance": 500,
+    "situationFamiliale": "seul",
+    "resourcesNettes": ["retraitesPensions"],
+    "nombreEnfants": 0,
+    "enfantFlow": {
+      "ageMoins21": [false],
+      "sousFlow": {
+        "false": {
+          "statut": ["autre"]
+        }
+      }
+    }
+  }
+  

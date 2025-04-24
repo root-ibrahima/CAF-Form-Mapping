@@ -5,15 +5,15 @@
  * - Charge les variables d’environnement
  * - Configure le serveur (CORS, JSON, sécurité)
  * - Monte les routes
- * - Démarre l’écoute sur le port configuré
+ * - Démarre l’écoute sur le port configuré (uniquement si lancé directement)
  */
 
 require('dotenv').config();
-const express       = require('express');
-const cors          = require('cors');
-const helmet        = require('helmet');
-const rateLimit     = require('express-rate-limit');
-const config        = require('./config');
+const express        = require('express');
+const cors           = require('cors');
+const helmet         = require('helmet');
+const rateLimit      = require('express-rate-limit');
+const config         = require('./config');
 const logementRoutes = require('./routes/logementRoutes');
 
 const app = express();
@@ -41,7 +41,12 @@ app.get('/', (req, res) => {
   res.status(200).send('API CAF Form-Mapping : OK');
 });
 
-// Démarrage
-app.listen(config.port, () => {
-  console.log(`Serveur démarré en [${config.env}] sur le port ${config.port}`);
-});
+// Si ce fichier est exécuté directement (node src/index.js), on démarre le serveur.
+// Sinon (require dans les tests), on n’appelle pas listen()
+if (require.main === module) {
+  app.listen(config.port, () => {
+    console.log(`Serveur démarré en [${config.env}] sur le port ${config.port}`);
+  });
+}
+
+module.exports = app;

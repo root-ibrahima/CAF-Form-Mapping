@@ -37,6 +37,11 @@ exports.submit = async (req, res) => {
     // 2) Préparation des données spécifiques
     const { type, sousType, ...rest } = req.body;
 
+    // 2.1) Vérifier que le type existe dans le mapping
+    if (!mapping.flow[type]) {
+      return res.status(400).json({ error: [`Type inconnu : ${type}`] });
+    }
+
     // 3) Construction du schema en passant req.body pour lire meuble/statut
     const schema = schemaPour(type, sousType, req.body);
 

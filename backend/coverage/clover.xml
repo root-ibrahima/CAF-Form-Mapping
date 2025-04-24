@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1745485721847" clover="3.2.0">
+  <project timestamp="1745485721848" name="All files">
+    <metrics statements="88" coveredstatements="79" conditionals="45" coveredconditionals="33" methods="8" coveredmethods="7" elements="141" coveredelements="119" complexity="0" loc="88" ncloc="88" packages="6" files="6" classes="6"/>
+    <package name="src">
+      <metrics statements="19" coveredstatements="17" conditionals="2" coveredconditionals="1" methods="2" coveredmethods="1"/>
+      <file name="index.js" path="C:\Users\Ohlone\Desktop\Autocomplete\Activinnov\CAF-Form-Mapping\backend\src\index.js">
+        <metrics statements="19" coveredstatements="17" conditionals="2" coveredconditionals="1" methods="2" coveredmethods="1"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="17" count="1" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="31" count="1" type="stmt"/>
+        <line num="34" count="1" type="stmt"/>
+        <line num="37" count="1" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="46" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="47" count="0" type="stmt"/>
+        <line num="48" count="0" type="stmt"/>
+        <line num="52" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.config">
+      <metrics statements="3" coveredstatements="3" conditionals="14" coveredconditionals="13" methods="0" coveredmethods="0"/>
+      <file name="index.js" path="C:\Users\Ohlone\Desktop\Autocomplete\Activinnov\CAF-Form-Mapping\backend\src\config\index.js">
+        <metrics statements="3" coveredstatements="3" conditionals="14" coveredconditionals="13" methods="0" coveredmethods="0"/>
+        <line num="8" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.controllers">
+      <metrics statements="26" coveredstatements="24" conditionals="6" coveredconditionals="5" methods="4" coveredmethods="4"/>
+      <file name="logementController.js" path="C:\Users\Ohlone\Desktop\Autocomplete\Activinnov\CAF-Form-Mapping\backend\src\controllers\logementController.js">
+        <metrics statements="26" coveredstatements="24" conditionals="6" coveredconditionals="5" methods="4" coveredmethods="4"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="21" count="2" type="stmt"/>
+        <line num="22" count="2" type="stmt"/>
+        <line num="23" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="30" count="16" type="stmt"/>
+        <line num="32" count="16" type="stmt"/>
+        <line num="35" count="16" type="stmt"/>
+        <line num="38" count="15" type="stmt"/>
+        <line num="41" count="15" type="cond" truecount="2" falsecount="0"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="46" count="14" type="stmt"/>
+        <line num="49" count="14" type="stmt"/>
+        <line num="52" count="14" type="stmt"/>
+        <line num="53" count="14" type="stmt"/>
+        <line num="56" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="58" count="1" type="stmt"/>
+        <line num="59" count="1" type="stmt"/>
+        <line num="62" count="0" type="stmt"/>
+        <line num="63" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.models">
+      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="logementMapping.js" path="C:\Users\Ohlone\Desktop\Autocomplete\Activinnov\CAF-Form-Mapping\backend\src\models\logementMapping.js">
+        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="2" count="1" type="stmt"/>
+        <line num="3" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.routes">
+      <metrics statements="7" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="logementRoutes.js" path="C:\Users\Ohlone\Desktop\Autocomplete\Activinnov\CAF-Form-Mapping\backend\src\routes\logementRoutes.js">
+        <metrics statements="7" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="8" count="1" type="stmt"/>
+        <line num="9" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="20" count="1" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="35" count="1" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.validation">
+      <metrics statements="31" coveredstatements="26" conditionals="23" coveredconditionals="14" methods="2" coveredmethods="2"/>
+      <file name="logementValidation.js" path="C:\Users\Ohlone\Desktop\Autocomplete\Activinnov\CAF-Form-Mapping\backend\src\validation\logementValidation.js">
+        <metrics statements="31" coveredstatements="26" conditionals="23" coveredconditionals="14" methods="2" coveredmethods="2"/>
+        <line num="7" count="1" type="stmt"/>
+        <line num="8" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="28" count="14" type="stmt"/>
+        <line num="29" count="14" type="cond" truecount="1" falsecount="1"/>
+        <line num="30" count="0" type="stmt"/>
+        <line num="36" count="14" type="cond" truecount="2" falsecount="0"/>
+        <line num="37" count="8" type="stmt"/>
+        <line num="40" count="6" type="cond" truecount="2" falsecount="2"/>
+        <line num="41" count="0" type="stmt"/>
+        <line num="44" count="6" type="cond" truecount="4" falsecount="0"/>
+        <line num="45" count="3" type="stmt"/>
+        <line num="46" count="3" type="stmt"/>
+        <line num="49" count="3" type="cond" truecount="1" falsecount="1"/>
+        <line num="50" count="3" type="stmt"/>
+        <line num="51" count="3" type="stmt"/>
+        <line num="52" count="3" type="cond" truecount="1" falsecount="1"/>
+        <line num="53" count="0" type="stmt"/>
+        <line num="56" count="3" type="cond" truecount="1" falsecount="1"/>
+        <line num="57" count="0" type="stmt"/>
+        <line num="60" count="3" type="stmt"/>
+        <line num="61" count="3" type="stmt"/>
+        <line num="65" count="0" type="stmt"/>
+        <line num="69" count="14" type="stmt"/>
+        <line num="70" count="14" type="stmt"/>
+        <line num="71" count="14" type="cond" truecount="1" falsecount="1"/>
+        <line num="72" count="14" type="cond" truecount="1" falsecount="1"/>
+        <line num="73" count="14" type="stmt"/>
+        <line num="75" count="14" type="stmt"/>
+        <line num="78" count="14" type="stmt"/>
+        <line num="81" count="1" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>

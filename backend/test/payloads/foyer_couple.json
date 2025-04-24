@@ -1,0 +1,33 @@
+{
+    "codePostal": "69002",
+    "type": "foyer",
+    "montantRedevance": 300,
+    "situationFamiliale": "couple",
+    "conjointSituationActuelle": "etudiantBoursier",
+    "resourcesNettes": ["salaires", "pensionAlimentaire"],
+    "indemnisationChomage": false,
+    "conjointIndemnisationChomage": false,
+    "nombreEnfants": 1,
+    "enfantFlow": {
+      "ageMoins21": [true],
+      "sousFlow": {
+        "true": {
+          "revenuPlus4500": [true],
+          "sousFlow": {
+            "true": {
+              "fields": [
+                {
+                  "key": "revenuEnfantMontant",
+                  "label": "Montant des ressources imposables de l'enfant",
+                  "type": "number",
+                  "required": true
+                }
+              ]
+            }
+          },
+          "statut": ["apprenti"]
+        }
+      }
+    }
+  }
+  

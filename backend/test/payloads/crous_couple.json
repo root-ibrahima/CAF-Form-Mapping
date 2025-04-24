@@ -1,0 +1,37 @@
+{
+    "codePostal": "31000",
+    "type": "crous",
+    "sousType": "chambre",
+    "montantLoyerCc": 300,
+    "situationFamiliale": "couple",
+    "conjointSituationActuelle": "rsa",
+    "resourcesNettes": ["rsa"],
+    "indemnisationChomage": false,
+    "conjointIndemnisationChomage": false,
+    "nombreEnfants": 2,
+    "enfantFlow": {
+      "ageMoins21": [true, true],
+      "sousFlow": {
+        "true": {
+          "revenuPlus4500": [true, false],
+          "sousFlow": {
+            "true": {
+              "fields": [
+                {
+                  "key": "revenuEnfantMontant",
+                  "label": "Montant des ressources imposables de l'enfant",
+                  "type": "number",
+                  "required": true
+                }
+              ]
+            },
+            "false": {
+              "fields": []
+            }
+          },
+          "statut": ["salarié", "étudiant"]
+        }
+      }
+    }
+  }
+  

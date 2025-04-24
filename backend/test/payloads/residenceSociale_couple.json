@@ -1,0 +1,34 @@
+{
+    "codePostal": "67000",
+    "type": "residenceSociale",
+    "montantRedevance": 350,
+    "situationFamiliale": "couple",
+    "conjointSituationActuelle": "autre",
+    "resourcesNettes": ["pensionAlimentaire"],
+    "indemnisationChomage": false,
+    "conjointIndemnisationChomage": false,
+    "nombreEnfants": 2,
+    "enfantFlow": {
+      "ageMoins21": [true, true],
+      "sousFlow": {
+        "true": {
+          "revenuPlus4500": [true, false],
+          "sousFlow": {
+            "true": {
+              "fields": [
+                {
+                  "key": "revenuEnfantMontant",
+                  "label": "Montant des ressources imposables de l'enfant",
+                  "type": "number",
+                  "required": true
+                }
+              ]
+            },
+            "false": { "fields": [] }
+          },
+          "statut": ["étudiant", "apprenti"]
+        }
+      }
+    }
+  }
+  

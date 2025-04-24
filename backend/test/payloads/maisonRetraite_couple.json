@@ -1,0 +1,25 @@
+{
+    "codePostal": "06000",
+    "type": "maisonRetraite",
+    "conventionne": false,
+    "montantRedevance": 650,
+    "situationFamiliale": "couple",
+    "conjointSituationActuelle": "rsa",
+    "resourcesNettes": ["retraitesPensions"],
+    "indemnisationChomage": false,
+    "conjointIndemnisationChomage": false,
+    "nombreEnfants": 1,
+    "enfantFlow": {
+      "ageMoins21": [true],
+      "sousFlow": {
+        "true": {
+          "revenuPlus4500": [false],
+          "sousFlow": {
+            "false": { "fields": [] }
+          },
+          "statut": ["salarié"]
+        }
+      }
+    }
+  }
+  

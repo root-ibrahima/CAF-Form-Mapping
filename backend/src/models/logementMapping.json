@@ -1,22 +1,21 @@
-
 {
-    "commun": [
-      {
-        "key": "codePostal",
-        "label": "Code postal du logement concerné",
-        "type": "text",
-        "required": true
-      }
-    ],
-    "typeLogement": [
-      "appartementMaison",
-      "crous",
-      "foyer",
-      "chambre",
-      "residenceSociale",
-      "maisonRetraite"
-    ],
-    "flow": {
+  "commun": [
+    {
+      "key": "codePostal",
+      "label": "Code postal du logement concerné",
+      "type": "text",
+      "required": true
+    }
+  ],
+  "typeLogement": [
+    "appartementMaison",
+    "crous",
+    "foyer",
+    "chambre",
+    "residenceSociale",
+    "maisonRetraite"
+  ],
+  "flow": {
     "appartementMaison": {
       "statut": [
         "location",
@@ -24,7 +23,10 @@
       ],
       "sousFlow": {
         "location": {
-          "meuble": [ true, false ],
+          "meuble": [
+            true,
+            false
+          ],
           "fields": {
             "true": [
               {
@@ -45,7 +47,10 @@
           }
         },
         "colocation": {
-          "meuble": [ true, false ],
+          "meuble": [
+            true,
+            false
+          ],
           "fields": {
             "true": [
               {
@@ -65,82 +70,620 @@
             ]
           }
         }
-      }
-    },
-      "crous": {
-        "sousType": [
-          "chambre",
-          "chambreRehab",
-          "studio"
-        ],
-        "fields": [
-          {
-            "key": "montantLoyerCc",
-            "label": "Montant mensuel de votre loyer",
-            "type": "number",
-            "required": true
-          }
-        ]
       },
-      "foyer": {
-        "fields": [
-          {
-            "key": "montantRedevance",
-            "label": "Montant mensuel de votre redevance",
-            "type": "number",
-            "required": true
-          }
-        ]
+      "situationFamiliale": [
+        "seul",
+        "couple"
+      ],
+      "conjointSituationActuelle": [
+        "rsa",
+        "etudiantNonBoursier",
+        "etudiantBoursier",
+        "congeParental",
+        "autre"
+      ],
+      "resourcesNettes": [
+        "salaires",
+        "allocationsChomageEtPrereTraite",
+        "retraitesPensions",
+        "pensionAlimentaire",
+        "revenuTravailleurIndependant2023",
+        "aucunRevenu"
+      ],
+      "indemnisationChomage": {
+        "condition": {
+          "resourcesNettes": "allocationsChomageEtPrereTraite"
+        },
+        "key": "indemnisationChomage",
+        "label": "Vous êtes toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
       },
-      "chambre": {
-        "meuble": [
+      "conjointIndemnisationChomage": {
+        "condition": {
+          "situationFamiliale": "couple"
+        },
+        "subCondition": {
+          "conjointSituationActuelle": "allocationsChomageEtPrereTraite"
+        },
+        "key": "conjointIndemnisationChomage",
+        "label": "Votre conjoint est-il toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "nombreEnfants": {
+        "key": "nombreEnfants",
+        "label": "Nombre d'enfants",
+        "type": "number",
+        "required": true
+      },
+      "enfantFlow": {
+        "ageMoins21": [
           true,
           false
         ],
-        "fields": {
-          "true": [
-            {
-              "key": "partLoyerCc",
-              "label": "Part de votre loyer mensuel (charges comprises)",
-              "type": "number",
-              "required": true
-            }
-          ],
-          "false": [
-            {
-              "key": "partLoyerHc",
-              "label": "Part de votre loyer mensuel (hors charges)",
-              "type": "number",
-              "required": true
-            }
-          ]
+        "sousFlow": {
+          "true": {
+            "revenuPlus4500": [
+              true,
+              false
+            ],
+            "sousFlow": {
+              "true": {
+                "fields": [
+                  {
+                    "key": "revenuEnfantMontant",
+                    "label": "Montant des ressources imposables de l'enfant",
+                    "type": "number",
+                    "required": true
+                  }
+                ]
+              },
+              "false": {
+                "fields": []
+              }
+            },
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          },
+          "false": {
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          }
         }
+      }
+    },
+
+    "crous": {
+      "sousType": [
+        "chambre",
+        "chambreRehab",
+        "studio"
+      ],
+      "fields": [
+        {
+          "key": "montantLoyerCc",
+          "label": "Montant mensuel de votre loyer",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "situationFamiliale": [
+        "seul",
+        "couple"
+      ],
+      "conjointSituationActuelle": [
+        "rsa",
+        "etudiantNonBoursier",
+        "etudiantBoursier",
+        "congeParental",
+        "autre"
+      ],
+      "resourcesNettes": [
+        "salaires",
+        "allocationsChomageEtPrereTraite",
+        "retraitesPensions",
+        "pensionAlimentaire",
+        "revenuTravailleurIndependant2023",
+        "aucunRevenu"
+      ],
+      "indemnisationChomage": {
+        "condition": {
+          "resourcesNettes": "allocationsChomageEtPrereTraite"
+        },
+        "key": "indemnisationChomage",
+        "label": "Vous êtes toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
       },
-      "residenceSociale": {
-        "fields": [
-          {
-            "key": "montantRedevance",
-            "label": "Montant mensuel de votre redevance",
-            "type": "number",
-            "required": true
-          }
-        ]
+      "conjointIndemnisationChomage": {
+        "condition": {
+          "situationFamiliale": "couple"
+        },
+        "subCondition": {
+          "conjointSituationActuelle": "allocationsChomageEtPrereTraite"
+        },
+        "key": "conjointIndemnisationChomage",
+        "label": "Votre conjoint est-il toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
       },
-      "maisonRetraite": {
-        "conventionne": [
+      "nombreEnfants": {
+        "key": "nombreEnfants",
+        "label": "Nombre d'enfants",
+        "type": "number",
+        "required": true
+      },
+      "enfantFlow": {
+        "ageMoins21": [
           true,
-          false,
-          "unknown"
+          false
         ],
-        "fields": [
+        "sousFlow": {
+          "true": {
+            "revenuPlus4500": [
+              true,
+              false
+            ],
+            "sousFlow": {
+              "true": {
+                "fields": [
+                  {
+                    "key": "revenuEnfantMontant",
+                    "label": "Montant des ressources imposables de l'enfant",
+                    "type": "number",
+                    "required": true
+                  }
+                ]
+              },
+              "false": {
+                "fields": []
+              }
+            },
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          },
+          "false": {
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          }
+        }
+      }
+    },
+
+    "foyer": {
+      "fields": [
+        {
+          "key": "montantRedevance",
+          "label": "Montant mensuel de votre redevance",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "situationFamiliale": [
+        "seul",
+        "couple"
+      ],
+      "conjointSituationActuelle": [
+        "rsa",
+        "etudiantNonBoursier",
+        "etudiantBoursier",
+        "congeParental",
+        "autre"
+      ],
+      "resourcesNettes": [
+        "salaires",
+        "allocationsChomageEtPrereTraite",
+        "retraitesPensions",
+        "pensionAlimentaire",
+        "revenuTravailleurIndependant2023",
+        "aucunRevenu"
+      ],
+      "indemnisationChomage": {
+        "condition": {
+          "resourcesNettes": "allocationsChomageEtPrereTraite"
+        },
+        "key": "indemnisationChomage",
+        "label": "Vous êtes toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "conjointIndemnisationChomage": {
+        "condition": {
+          "situationFamiliale": "couple"
+        },
+        "subCondition": {
+          "conjointSituationActuelle": "allocationsChomageEtPrereTraite"
+        },
+        "key": "conjointIndemnisationChomage",
+        "label": "Votre conjoint est-il toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "nombreEnfants": {
+        "key": "nombreEnfants",
+        "label": "Nombre d'enfants",
+        "type": "number",
+        "required": true
+      },
+      "enfantFlow": {
+        "ageMoins21": [
+          true,
+          false
+        ],
+        "sousFlow": {
+          "true": {
+            "revenuPlus4500": [
+              true,
+              false
+            ],
+            "sousFlow": {
+              "true": {
+                "fields": [
+                  {
+                    "key": "revenuEnfantMontant",
+                    "label": "Montant des ressources imposables de l'enfant",
+                    "type": "number",
+                    "required": true
+                  }
+                ]
+              },
+              "false": {
+                "fields": []
+              }
+            },
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          },
+          "false": {
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          }
+        }
+      }
+    },
+
+    "chambre": {
+      "meuble": [
+        true,
+        false
+      ],
+      "fields": {
+        "true": [
           {
-            "key": "montantRedevance",
-            "label": "Montant mensuel de votre redevance",
+            "key": "partLoyerCc",
+            "label": "Part de votre loyer mensuel (charges comprises)",
+            "type": "number",
+            "required": true
+          }
+        ],
+        "false": [
+          {
+            "key": "partLoyerHc",
+            "label": "Part de votre loyer mensuel (hors charges)",
             "type": "number",
             "required": true
           }
         ]
+      },
+      "situationFamiliale": [
+        "seul",
+        "couple"
+      ],
+      "conjointSituationActuelle": [
+        "rsa",
+        "etudiantNonBoursier",
+        "etudiantBoursier",
+        "congeParental",
+        "autre"
+      ],
+      "resourcesNettes": [
+        "salaires",
+        "allocationsChomageEtPrereTraite",
+        "retraitesPensions",
+        "pensionAlimentaire",
+        "revenuTravailleurIndependant2023",
+        "aucunRevenu"
+      ],
+      "indemnisationChomage": {
+        "condition": {
+          "resourcesNettes": "allocationsChomageEtPrereTraite"
+        },
+        "key": "indemnisationChomage",
+        "label": "Vous êtes toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "conjointIndemnisationChomage": {
+        "condition": {
+          "situationFamiliale": "couple"
+        },
+        "subCondition": {
+          "conjointSituationActuelle": "allocationsChomageEtPrereTraite"
+        },
+        "key": "conjointIndemnisationChomage",
+        "label": "Votre conjoint est-il toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "nombreEnfants": {
+        "key": "nombreEnfants",
+        "label": "Nombre d'enfants",
+        "type": "number",
+        "required": true
+      },
+      "enfantFlow": {
+        "ageMoins21": [
+          true,
+          false
+        ],
+        "sousFlow": {
+          "true": {
+            "revenuPlus4500": [
+              true,
+              false
+            ],
+            "sousFlow": {
+              "true": {
+                "fields": [
+                  {
+                    "key": "revenuEnfantMontant",
+                    "label": "Montant des ressources imposables de l'enfant",
+                    "type": "number",
+                    "required": true
+                  }
+                ]
+              },
+              "false": {
+                "fields": []
+              }
+            },
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          },
+          "false": {
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          }
+        }
+      }
+    },
+
+    "residenceSociale": {
+      "fields": [
+        {
+          "key": "montantRedevance",
+          "label": "Montant mensuel de votre redevance",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "situationFamiliale": [
+        "seul",
+        "couple"
+      ],
+      "conjointSituationActuelle": [
+        "rsa",
+        "etudiantNonBoursier",
+        "etudiantBoursier",
+        "congeParental",
+        "autre"
+      ],
+      "resourcesNettes": [
+        "salaires",
+        "allocationsChomageEtPrereTraite",
+        "retraitesPensions",
+        "pensionAlimentaire",
+        "revenuTravailleurIndependant2023",
+        "aucunRevenu"
+      ],
+      "indemnisationChomage": {
+        "condition": {
+          "resourcesNettes": "allocationsChomageEtPrereTraite"
+        },
+        "key": "indemnisationChomage",
+        "label": "Vous êtes toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "conjointIndemnisationChomage": {
+        "condition": {
+          "situationFamiliale": "couple"
+        },
+        "subCondition": {
+          "conjointSituationActuelle": "allocationsChomageEtPrereTraite"
+        },
+        "key": "conjointIndemnisationChomage",
+        "label": "Votre conjoint est-il toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "nombreEnfants": {
+        "key": "nombreEnfants",
+        "label": "Nombre d'enfants",
+        "type": "number",
+        "required": true
+      },
+      "enfantFlow": {
+        "ageMoins21": [
+          true,
+          false
+        ],
+        "sousFlow": {
+          "true": {
+            "revenuPlus4500": [
+              true,
+              false
+            ],
+            "sousFlow": {
+              "true": {
+                "fields": [
+                  {
+                    "key": "revenuEnfantMontant",
+                    "label": "Montant des ressources imposables de l'enfant",
+                    "type": "number",
+                    "required": true
+                  }
+                ]
+              },
+              "false": {
+                "fields": []
+              }
+            },
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          },
+          "false": {
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          }
+        }
+      }
+    },
+
+    "maisonRetraite": {
+      "conventionne": [
+        true,
+        false,
+        "unknown"
+      ],
+      "fields": [
+        {
+          "key": "montantRedevance",
+          "label": "Montant mensuel de votre redevance",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "situationFamiliale": [
+        "seul",
+        "couple"
+      ],
+      "conjointSituationActuelle": [
+        "rsa",
+        "etudiantNonBoursier",
+        "etudiantBoursier",
+        "congeParental",
+        "autre"
+      ],
+      "resourcesNettes": [
+        "salaires",
+        "allocationsChomageEtPrereTraite",
+        "retraitesPensions",
+        "pensionAlimentaire",
+        "revenuTravailleurIndependant2023",
+        "aucunRevenu"
+      ],
+      "indemnisationChomage": {
+        "condition": {
+          "resourcesNettes": "allocationsChomageEtPrereTraite"
+        },
+        "key": "indemnisationChomage",
+        "label": "Vous êtes toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "conjointIndemnisationChomage": {
+        "condition": {
+          "situationFamiliale": "couple"
+        },
+        "subCondition": {
+          "conjointSituationActuelle": "allocationsChomageEtPrereTraite"
+        },
+        "key": "conjointIndemnisationChomage",
+        "label": "Votre conjoint est-il toujours indemnisé le mois précédent ?",
+        "type": "boolean",
+        "required": true
+      },
+      "nombreEnfants": {
+        "key": "nombreEnfants",
+        "label": "Nombre d'enfants",
+        "type": "number",
+        "required": true
+      },
+      "enfantFlow": {
+        "ageMoins21": [
+          true,
+          false
+        ],
+        "sousFlow": {
+          "true": {
+            "revenuPlus4500": [
+              true,
+              false
+            ],
+            "sousFlow": {
+              "true": {
+                "fields": [
+                  {
+                    "key": "revenuEnfantMontant",
+                    "label": "Montant des ressources imposables de l'enfant",
+                    "type": "number",
+                    "required": true
+                  }
+                ]
+              },
+              "false": {
+                "fields": []
+              }
+            },
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          },
+          "false": {
+            "statut": [
+              "salarié",
+              "apprenti",
+              "étudiant",
+              "autre"
+            ]
+          }
+        }
       }
     }
   }
-  
+}

@@ -1,0 +1,19 @@
+{
+    "codePostal": "75001",
+    "type": "appartementMaison",
+    "statut": "location",
+    "meuble": true,
+    "montantLoyerCc": 600,
+    "situationFamiliale": "seul",
+    "resourcesNettes": ["salaires"],
+    "nombreEnfants": 0,
+    "enfantFlow": {
+      "ageMoins21": [false],
+      "sousFlow": {
+        "false": {
+          "statut": ["autre"]
+        }
+      }
+    }
+  }
+  

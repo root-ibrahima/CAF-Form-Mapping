@@ -1,0 +1,35 @@
+{
+    "codePostal": "44000",
+    "type": "chambre",
+    "meuble": false,
+    "partLoyerHc": 220,
+    "situationFamiliale": "couple",
+    "conjointSituationActuelle": "congeParental",
+    "resourcesNettes": ["allocationsChomageEtPrereTraite"],
+    "indemnisationChomage": true,
+    "conjointIndemnisationChomage": true,
+    "nombreEnfants": 3,
+    "enfantFlow": {
+      "ageMoins21": [true, false, true],
+      "sousFlow": {
+        "true": {
+          "revenuPlus4500": [false, true],
+          "sousFlow": {
+            "false": { "fields": [] },
+            "true": {
+              "fields": [
+                {
+                  "key": "revenuEnfantMontant",
+                  "label": "Montant des ressources imposables de l'enfant",
+                  "type": "number",
+                  "required": true
+                }
+              ]
+            }
+          },
+          "statut": ["salarié", "autre"]
+        }
+      }
+    }
+  }
+  

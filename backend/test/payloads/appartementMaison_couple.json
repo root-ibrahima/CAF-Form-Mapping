@@ -1,0 +1,28 @@
+{
+    "codePostal": "75002",
+    "type": "appartementMaison",
+    "statut": "colocation",
+    "meuble": false,
+    "partLoyerHc": 450,
+    "situationFamiliale": "couple",
+    "conjointSituationActuelle": "allocationsChomageEtPrereTraite",
+    "resourcesNettes": ["allocationsChomageEtPrereTraite"],
+    "indemnisationChomage": true,
+    "conjointIndemnisationChomage": false,
+    "nombreEnfants": 1,
+    "enfantFlow": {
+      "ageMoins21": [true],
+      "sousFlow": {
+        "true": {
+          "revenuPlus4500": [false],
+          "sousFlow": {
+            "false": {
+              "fields": []
+            }
+          },
+          "statut": ["étudiant"]
+        }
+      }
+    }
+  }
+  
