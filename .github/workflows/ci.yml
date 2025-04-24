@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend-tests:
-    name: Tests backend
+    name: Workflow backend
     runs-on: ubuntu-latest
     defaults:
       run:
