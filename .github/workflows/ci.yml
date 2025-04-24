@@ -1,4 +1,4 @@
-name: CI/CD CAF-Form-Mapping
+name: CI CAF-Form-Mapping
 
 on:
   push:
@@ -14,17 +14,13 @@ jobs:
       run:
         working-directory: ./backend
 
-    strategy:
-      matrix:
-        node-version: [16.x, 18.x]
-
     steps:
       - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 18.x
           cache: 'npm'
           cache-dependency-path: './backend/package-lock.json'
 
