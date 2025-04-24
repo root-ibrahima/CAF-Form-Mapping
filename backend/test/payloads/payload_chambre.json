@@ -1,0 +1,23 @@
+{
+  "codePostal": "75001",
+  "situationFamiliale": "seul",
+  "resourcesNettes": [
+    "aucunRevenu"
+  ],
+  "nombreEnfants": 0,
+  "enfantFlow": {
+    "ageMoins21": [
+      false
+    ],
+    "sousFlow": {
+      "false": {
+        "statut": [
+          "étudiant"
+        ]
+      }
+    }
+  },
+  "type": "chambre",
+  "meuble": true,
+  "partLoyerCc": 456
+}

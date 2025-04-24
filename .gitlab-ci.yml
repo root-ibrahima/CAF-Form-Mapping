@@ -1,0 +1,21 @@
+image: registry.gitlab.com/ohlone1/activinno1/caf-form-mapping/backend-ci:latest
+
+stages:
+  - lint
+  - test
+
+lint_backend:
+  stage: lint
+  script:
+    - npm run lint || true
+  allow_failure: true
+
+unit_tests:
+  stage: test
+  script:
+    - npm test
+  artifacts:
+    paths:
+      - backend/coverage
+    expire_in: 1 week
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)%/'

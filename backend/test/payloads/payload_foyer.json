@@ -1,0 +1,22 @@
+{
+  "codePostal": "75001",
+  "situationFamiliale": "seul",
+  "resourcesNettes": [
+    "aucunRevenu"
+  ],
+  "nombreEnfants": 0,
+  "enfantFlow": {
+    "ageMoins21": [
+      false
+    ],
+    "sousFlow": {
+      "false": {
+        "statut": [
+          "étudiant"
+        ]
+      }
+    }
+  },
+  "type": "foyer",
+  "montantRedevance": 123
+}
